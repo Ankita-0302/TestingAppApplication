@@ -35,15 +35,15 @@ public class EmployeeController {
 
     @PutMapping(path = "/{id}")
     public ResponseEntity<EmployeeDto> updateEmployeeById(@PathVariable Long id ,@RequestBody EmployeeDto employeeDto) {
-       EmployeeDto createdEmployeeDto=employeeService.updateEmployee(id,employeeDto);
+       EmployeeDto updatedEmployee=employeeService.updateEmployee(id,employeeDto);
 
-        return new ResponseEntity<>(createdEmployeeDto,HttpStatus.CREATED);
+        return ResponseEntity.ok(updatedEmployee);
     }
 
     @DeleteMapping(path = "/{id}")
     public ResponseEntity<Void> deleteEmployee(@PathVariable Long id) {
        employeeService.deleteEmployee(id);
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.noContent().build();
     }
 
 
