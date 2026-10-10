@@ -99,6 +99,7 @@ class EmployeeControllerTestIT extends AbstractIntegrationTest {
         Employee savedEmployee=employeeRepository.save(testEmployee);
         testEmployeeDto.setName("Random Name");
         testEmployeeDto.setSalary(250L);
+        testEmployeeDto.setId(savedEmployee.getId());
 
         webTestClient.put()
                 .uri("/employees/{id}",savedEmployee.getId())
