@@ -6,15 +6,15 @@ phases:
       java: corretto21
   build:
     commands:
-      -echo Building,Testing and packaging the application...
-      -mvn package
+      - echo Building,Testing and packaging the application...
+      - mvn package
   post_build:
     commands:
-      -echo Build, testing and packing completed.
+      - echo Build, testing and packing completed.
 artifacts:
   files:
-    -target/*.jar
+    - target/*.jar
   discard-paths: yes
 cache:
   paths:
-    -'/root/.m2/**/*'
+    - '/root/.m2/**/*'
